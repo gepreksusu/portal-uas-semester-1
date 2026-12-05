@@ -1,0 +1,244 @@
+{
+  "site": {
+    "title": "Portal UAS Semester 1",
+    "subtitle": "Materi, Kisi-Kisi, Jadwal, dan Latihan Soal Terpusat",
+    "badge": "Semester 1 • Centralized Hub",
+    "lastUpdated": "2026-12-05",
+    "announcement": "Gunakan checklist di tiap mata kuliah untuk melacak topik yang sudah kamu pelajari. Punya materi atau kisi-kisi baru? Setor ke folder Dropbox!",
+    "rootDriveUrl": "https://drive.google.com/drive/folders/1bLiN7oOlReZRwgnOznumDDD43fy2nipA",
+    "dropboxUrl": "https://drive.google.com/drive/folders/1NIozu5Txd9HVJlo4OOefysjOyZsMkPwe",
+    "masterSheetId": "1FJ_aQY8VUYPFQtVOviZyitiJ1eOVnrtiy3WELPCuY_A",
+    "masterSheetUrl": "https://docs.google.com/spreadsheets/d/1FJ_aQY8VUYPFQtVOviZyitiJ1eOVnrtiy3WELPCuY_A/edit"
+  },
+  "courses": [
+    {
+      "id": "pemdas",
+      "number": "01",
+      "code": "PEMDAS",
+      "name": "Pemrograman Dasar",
+      "color": "#3b82f6",
+      "schedule": "Belum diisi",
+      "examType": "Belum ada info",
+      "status": "ready",
+      "statusLabel": "Kisi-Kisi Tersedia",
+      "driveFolderId": "1snGnJRHwENCPAeEWUGvGzUPUY8ZHcFlD",
+      "driveUrl": "https://drive.google.com/drive/folders/1snGnJRHwENCPAeEWUGvGzUPUY8ZHcFlD",
+      "practiceLinks": [
+        {
+          "label": "Latihan Soal Google Form",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfX3yMnLsZ6z8lkGmIvyb9k7LcfX5KTGlYpB7_KexrrBd0YKg/viewform?usp=dialog"
+        }
+      ],
+      "topics": [
+        "1. Seleksi kondisi",
+        "2. Perulangan",
+        "3. Array",
+        "4. Method, Passing Parameter, Recursion",
+        "5. Abstraksi dan class diagram",
+        "6. Class dan Object, constructor",
+        "7. Enkapsulasi dan setter-getter",
+        "8. Penggunaan object, passing object as parameter, Interaksi antar Objek, Array of Objects"
+      ],
+      "notes": "Kisi-kisi sudah ditranskrip dari gambar ke teks agar mudah dicari dan dicentang.",
+      "files": []
+    },
+    {
+      "id": "pkk",
+      "number": "02",
+      "code": "PKK",
+      "name": "Pengantar Keilmuan Komputer",
+      "color": "#8b5cf6",
+      "schedule": "Belum diisi",
+      "examType": "50 Soal Pilihan Ganda",
+      "status": "ready",
+      "statusLabel": "Kisi-Kisi Lengkap",
+      "driveFolderId": "1GfBwoa6-bj8YrU7L4MAMP50iHjkTbOEj",
+      "driveUrl": "https://drive.google.com/drive/folders/1GfBwoa6-bj8YrU7L4MAMP50iHjkTbOEj",
+      "practiceLinks": [
+        {
+          "label": "Latihan Soal Google Form",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScCLURFoMTg9udkw6by8zfXepYI3zFELQ0J7LJaHtPBVfeYDA/viewform?usp=header"
+        }
+      ],
+      "topics": [
+        "Sub-CPMK 05101 (Soal 1–8): Konsep dasar & sistem komputer (ruang lingkup CS, vacuum tube, CPU/RAM/SSD/GPU/motherboard, booting & sinkronisasi)",
+        "Sub-CPMK 05102 (Soal 9–18): Disiplin ilmu, BoK, KKNI (level C1: kepanjangan & jumlah jenjang), CS vs SE, profesi IT (DBA, System Analyst)",
+        "Sub-CPMK 05103 (Soal 19–29): Computational Thinking (decomposition, pattern recognition, abstraction, algorithm design), System & Critical Thinking",
+        "Sub-CPMK 05201 (Soal 30–37): Emerging Technology (AI, IoT, Cloud Computing, Big Data 3V, Blockchain, Cybersecurity CIA, etika & bias AI)",
+        "Sub-CPMK 05202 (Soal 38–45): Digital & Information Literacy, Digital Citizenship, Phishing, Social Engineering & Pretexting (C2), Data Minimization",
+        "Sub-CPMK 05203 (Soal 46–50): Future Job Profile, Hard Skills vs Soft Skills, Career Planning (Data Scientist, Cybersecurity Analyst, Software Engineer)"
+      ],
+      "notes": "Kode MK: COM60016. Total 50 soal pilihan ganda berdasarkan 6 Sub-CPMK.",
+      "files": [
+        {
+          "name": "Rekap_Kisi_Kisi_UAS_Pengantar_Keilmuan_Komputer.pdf",
+          "tag": "KISI-KISI PDF",
+          "url": "https://drive.google.com/file/d/1yyyEatD2ealNywefnApiMom6lcn5whVR/view?usp=drive_link"
+        }
+      ]
+    },
+    {
+      "id": "stp",
+      "number": "03",
+      "code": "STP",
+      "name": "Statistika & Teori Peluang",
+      "color": "#10b981",
+      "schedule": "Belum diisi",
+      "examType": "Open 1 Lembar A4 • Kalkulator non-HP • 5 Essay",
+      "status": "ready",
+      "statusLabel": "Materi & Kisi-Kisi Lengkap",
+      "driveFolderId": "1BGT8rDqSuvBM3kX09C1Myqu3ehMT75AS",
+      "driveUrl": "https://drive.google.com/drive/folders/1BGT8rDqSuvBM3kX09C1Myqu3ehMT75AS",
+      "practiceLinks": [
+        {
+          "label": "Latihan Soal Google Form",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScejY1ka1gnO4GUHdXaVx8NZYsebjzyKeY4SYOp3k0aTx7ESg/viewform"
+        }
+      ],
+      "topics": [
+        "1. Pencacahan dan Kombinatorika",
+        "2. Teori Peluang",
+        "3. Teorema Bayes",
+        "4. Regresi Linier",
+        "5. Korelasi"
+      ],
+      "notes": "Ujian bersifat Open 1 lembar A4, boleh menggunakan kalkulator (bukan HP), dan terdiri dari 5 butir soal essay.",
+      "files": [
+        {
+          "name": "10.Teori Peluang.pdf",
+          "tag": "MATERI",
+          "url": "https://drive.google.com/file/d/19JIK4Y2lSsxZLX3sR2qw41ZYv6HPMbGM/view"
+        },
+        {
+          "name": "11.Teorema Bayes.pdf",
+          "tag": "MATERI",
+          "url": "https://drive.google.com/file/d/14dgenu3NmSU0wtBBwRMF5XRDwiX8TQfU/view"
+        },
+        {
+          "name": "12. Implementasi Teorema Bayes.pdf",
+          "tag": "MATERI",
+          "url": "https://drive.google.com/file/d/1d90fHmQ7uMsWu3SMNw9v_BLsX9K3Q5Lr/view"
+        },
+        {
+          "name": "Regresi Linier 2026.pdf",
+          "tag": "MATERI",
+          "url": "https://drive.google.com/file/d/13VTWN-ceepOccGgLTs68A6LUst0CjwgC/view"
+        },
+        {
+          "name": "Regresi Linier Berganda.pdf",
+          "tag": "MATERI",
+          "url": "https://drive.google.com/file/d/1IXSpIFGMQk9HnDTy39Y2p0s4PgoUFIE9/view"
+        },
+        {
+          "name": "regresi.pdf",
+          "tag": "MATERI",
+          "url": "https://drive.google.com/file/d/1Nxz3EQddFh0BWfQrq8wCF28ZEFdfNUjh/view"
+        },
+        {
+          "name": "Tambahan Regresi Korelasi.pdf",
+          "tag": "TAMBAHAN",
+          "url": "https://drive.google.com/file/d/1ad15oopWDuZD3OtLOAiu3zqdvUO-5E16/view"
+        },
+        {
+          "name": "Kuis 2 - Statistika dan Teori Peluang (A).jpeg",
+          "tag": "KUIS",
+          "url": "https://drive.google.com/file/d/1oyQxZfhjbFhWLGBGtatfyDn9aNu551cC/view"
+        }
+      ]
+    },
+    {
+      "id": "rpl",
+      "number": "04",
+      "code": "RPL",
+      "name": "Rekayasa Perangkat Lunak",
+      "color": "#f59e0b",
+      "schedule": "Belum diisi",
+      "examType": "Belum ada info",
+      "status": "pending",
+      "statusLabel": "Menunggu Info",
+      "driveFolderId": "1hOlX389-ItsQG4ZWjaQxTTYEZMBqldV9",
+      "driveUrl": "https://drive.google.com/drive/folders/1hOlX389-ItsQG4ZWjaQxTTYEZMBqldV9",
+      "practiceLinks": [],
+      "topics": [],
+      "notes": "Belum ada info kisi-kisi atau file materi. Jika sudah ada info dari dosen, silakan unggah ke folder Dropbox atau edit data/courses.json.",
+      "files": []
+    },
+    {
+      "id": "aok",
+      "number": "05",
+      "code": "AOK",
+      "name": "Arsitektur & Organisasi Komputer",
+      "color": "#ef4444",
+      "schedule": "Belum diisi",
+      "examType": "Belum ada info",
+      "status": "pending",
+      "statusLabel": "Menunggu Info",
+      "driveFolderId": "1gZTyzWbhYnsm3qY7pjlTq9qWBQXRhY2y",
+      "driveUrl": "https://drive.google.com/drive/folders/1gZTyzWbhYnsm3qY7pjlTq9qWBQXRhY2y",
+      "practiceLinks": [],
+      "topics": [],
+      "notes": "Belum ada info kisi-kisi atau file materi. Jika sudah ada info dari dosen, silakan unggah ke folder Dropbox atau edit data/courses.json.",
+      "files": []
+    },
+    {
+      "id": "kalkulus",
+      "number": "06",
+      "code": "KALKULUS",
+      "name": "Kalkulus",
+      "color": "#06b6d4",
+      "schedule": "Belum diisi",
+      "examType": "Boleh Kalkulator Manual • Selainnya Close",
+      "status": "partial",
+      "statusLabel": "Kisi-Kisi Ringkas",
+      "driveFolderId": "1lzbGUKUqrtpfvE2KHdJ_In5Y4zaoO3up",
+      "driveUrl": "https://drive.google.com/drive/folders/1lzbGUKUqrtpfvE2KHdJ_In5Y4zaoO3up",
+      "practiceLinks": [],
+      "topics": [
+        "1. Turunan dan aplikasinya",
+        "2. Integral dan aplikasinya"
+      ],
+      "notes": "Diperbolehkan membawa kalkulator manual, selainnya bersifat Close.",
+      "files": []
+    },
+    {
+      "id": "uap",
+      "number": "07",
+      "code": "UAP",
+      "name": "Bank Latihan Soal UAP",
+      "color": "#ec4899",
+      "schedule": "Belum diisi",
+      "examType": "19 Paket Soal Latihan",
+      "status": "ready",
+      "statusLabel": "19 Paket Soal",
+      "driveFolderId": "1PjaxWagjbmw2pS2QA53bHKxsgZOa9Afk",
+      "driveUrl": "https://drive.google.com/drive/folders/1PjaxWagjbmw2pS2QA53bHKxsgZOa9Afk",
+      "practiceLinks": [],
+      "topics": [
+        "Paket EASY: UAP-01, UAP-02, dan UAP-07 s.d. UAP-13 (9 paket)",
+        "Paket MEDIUM: UAP-03 s.d. UAP-06, dan UAP-14 s.d. UAP-19 (10 paket)"
+      ],
+      "notes": "Seluruh file sudah dinamai ulang berurutan 01–19 agar mudah dilacak.",
+      "files": [
+        { "name": "UAP-01 [EASY].pdf", "tag": "EASY", "url": "https://drive.google.com/file/d/1psCrlQAujF1OAdDWrAiuVOGps8jEB2CG/view" },
+        { "name": "UAP-02 [EASY].pdf", "tag": "EASY", "url": "https://drive.google.com/file/d/1uRjPTw4MMxYfk6XqScD3Sj9d36v9bwnT/view" },
+        { "name": "UAP-03 [MEDIUM].pdf", "tag": "MEDIUM", "url": "https://drive.google.com/file/d/13HQNLB88EqkMHFZBmDXc0GhX8hC5x71o/view" },
+        { "name": "UAP-04 [MEDIUM].pdf", "tag": "MEDIUM", "url": "https://drive.google.com/file/d/19OWLnRcMFyBGPsT1bUMEJUZX3_4lNvTL/view" },
+        { "name": "UAP-05 [MEDIUM].pdf", "tag": "MEDIUM", "url": "https://drive.google.com/file/d/14WmcEbsAENsdQjik_EPrB7eb4C1U-ReK/view" },
+        { "name": "UAP-06 [MEDIUM].pdf", "tag": "MEDIUM", "url": "https://drive.google.com/file/d/14HN7twbQp28RLPIejjyj92YtwtDjNdRc/view" },
+        { "name": "UAP-07 [EASY].pdf", "tag": "EASY", "url": "https://drive.google.com/file/d/1koq0_jKg-u8Oya_JVzrIBccbrXXseBAr/view" },
+        { "name": "UAP-08 [EASY].pdf", "tag": "EASY", "url": "https://drive.google.com/file/d/1N_koHK89m_qqMspfkSSiy26y6XWQBr71/view" },
+        { "name": "UAP-09 [EASY].pdf", "tag": "EASY", "url": "https://drive.google.com/file/d/1XatXbzGNHRPoEeIG5wXianlz1Rj_yMT_/view" },
+        { "name": "UAP-10 [EASY].pdf", "tag": "EASY", "url": "https://drive.google.com/file/d/1x-r43rqU6hAmjpSJxfY7-bHG3i4K2oC3/view" },
+        { "name": "UAP-11 [EASY].pdf", "tag": "EASY", "url": "https://drive.google.com/file/d/1iUDTGH1N2pLBC8CPdSvgYnEyRSR4E6kv/view" },
+        { "name": "UAP-12 [EASY].pdf", "tag": "EASY", "url": "https://drive.google.com/file/d/1rH4etb-sVMeR2W3ScnkiO1Zd0ozRS5_g/view" },
+        { "name": "UAP-13 [EASY].pdf", "tag": "EASY", "url": "https://drive.google.com/file/d/1JNZY6rEF_appmC5WrkAEFp5tQ2Gx9vXE/view" },
+        { "name": "UAP-14 [MEDIUM].pdf", "tag": "MEDIUM", "url": "https://drive.google.com/file/d/1p8S2i3ukDeNywF7q5H9q_MZ4NClIngEK/view" },
+        { "name": "UAP-15 [MEDIUM].pdf", "tag": "MEDIUM", "url": "https://drive.google.com/file/d/1Sk3MvVueBvI4WHXTw7cgN2GqCudQX19P/view" },
+        { "name": "UAP-16 [MEDIUM].pdf", "tag": "MEDIUM", "url": "https://drive.google.com/file/d/1-YlwnDsWjsFqM5x8BQydOqWJ6zDy4KS9/view" },
+        { "name": "UAP-17 [MEDIUM].pdf", "tag": "MEDIUM", "url": "https://drive.google.com/file/d/1N5P9HZUSX3jcu38d8__oT6bgyUdwGXFJ/view" },
+        { "name": "UAP-18 [MEDIUM].pdf", "tag": "MEDIUM", "url": "https://drive.google.com/file/d/1afgcoqaRwDJYUVAADuhODynpWqSptwxU/view" },
+        { "name": "UAP-19 [MEDIUM].pdf", "tag": "MEDIUM", "url": "https://drive.google.com/file/d/1Ho17uBJzWAUe9ECUN2eFmdScGPq51qHD/view" }
+      ]
+    }
+  ]
+}

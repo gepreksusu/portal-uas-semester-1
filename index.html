@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal UAS Semester 1 — Materi, Kisi-Kisi &amp; Latihan</title>
+  <meta name="description" content="Portal terpusat untuk materi kuliah, kisi-kisi UAS, jadwal ujian, dan bank latihan soal Semester 1." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">UAS</span>
+        <div>
+          <span class="brand-name" id="brand-title">Portal UAS Semester 1</span>
+          <span class="brand-sub" id="brand-updated">Update: -</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a id="btn-dropbox-top" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+          + Setor Materi
+        </a>
+        <button id="theme-toggle" class="btn btn-ghost btn-sm" type="button" aria-label="Ganti tema gelap atau terang">
+          <span id="theme-icon">🌙</span>
+          <span class="hide-mobile" id="theme-label">Gelap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill-badge" id="hero-badge">Semester 1 • Centralized Hub</span>
+        <h1 id="hero-title">Portal UAS Semester 1</h1>
+        <p id="hero-subtitle">Materi, Kisi-Kisi, Jadwal, dan Latihan Soal Terpusat</p>
+        <div class="announcement" id="hero-announcement"></div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="progress-card">
+          <div class="progress-header">
+            <span>Progres Belajar Kisi-Kisi</span>
+            <strong id="overall-progress-text">0 / 0 topik</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar-wrap">
+            <div class="progress-fill" id="overall-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-footer">
+            <span class="muted">Tersimpan otomatis di browser kamu</span>
+            <button id="reset-progress-btn" class="text-btn" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="quick-links">
+          <a id="btn-root-drive" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+            📁 Folder Drive Utama ↗
+          </a>
+          <a id="btn-master-sheet" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+            📊 Master Sheet Jadwal ↗
+          </a>
+          <a id="btn-dropbox" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+            📤 Dropbox Upload Materi ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Navigasi dan Pencarian">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="courses" role="tab" aria-selected="true" type="button">
+          Mata Kuliah
+        </button>
+        <button class="tab" data-tab="schedule" role="tab" aria-selected="false" type="button">
+          Jadwal &amp; Rekap
+        </button>
+        <button class="tab" data-tab="practice" role="tab" aria-selected="false" type="button">
+          Latihan Soal &amp; UAP
+        </button>
+      </div>
+
+      <div class="search-filters" id="search-controls">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Cari matkul, topik kisi-kisi (mis. Bayes, Integral)..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter status mata kuliah">
+          <button class="filter-pill active" data-filter="all" type="button">Semua</button>
+          <button class="filter-pill" data-filter="ready" type="button">Lengkap</button>
+          <button class="filter-pill" data-filter="gform" type="button">Ada GForm</button>
+          <button class="filter-pill" data-filter="pending" type="button">Menunggu Info</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 1: Course Cards -->
+    <section id="tab-courses" class="tab-panel active">
+      <div id="course-grid" class="course-grid"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <p>Tidak ada mata kuliah atau topik yang cocok dengan pencarianmu.</p>
+        <button id="clear-search-btn" class="btn btn-outline btn-sm" type="button">Tampilkan Semua</button>
+      </div>
+    </section>
+
+    <!-- Tab 2: Schedule & Master Sheet -->
+    <section id="tab-schedule" class="tab-panel hidden">
+      <div class="section-header">
+        <div>
+          <h2>Jadwal UAS &amp; Sifat Ujian</h2>
+          <p class="muted">Edit jadwal kapan saja di <code>data/courses.json</code> atau langsung di Master Google Sheet.</p>
+        </div>
+        <button id="toggle-sheet-embed-btn" class="btn btn-outline btn-sm" type="button">
+          Tampilkan Live Google Sheet
+        </button>
+      </div>
+
+      <div id="sheet-embed-container" class="embed-box hidden">
+        <div class="embed-toolbar">
+          <span>Preview Live: 00. MASTER JADWAL, KISI-KISI &amp; LINK LATIHAN UAS</span>
+          <a id="sheet-direct-link" href="#" target="_blank" rel="noopener noreferrer">Buka di Tab Baru ↗</a>
+        </div>
+        <iframe id="sheet-iframe" title="Master Jadwal UAS" loading="lazy"></iframe>
+      </div>
+
+      <div class="table-wrap">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Matkul</th>
+              <th>Jadwal UAS</th>
+              <th>Sifat Ujian &amp; Ketentuan</th>
+              <th>Status Kisi-Kisi</th>
+              <th>Aksi Cepat</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 3: Practice & UAP -->
+    <section id="tab-practice" class="tab-panel hidden">
+      <div class="practice-layout">
+        <div class="panel-card">
+          <h2>Latihan Soal Google Form</h2>
+          <p class="muted">Kuis latihan interaktif per mata kuliah.</p>
+          <div id="gform-list" class="gform-list"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="uap-header">
+            <div>
+              <h2>Bank Soal UAP (19 Paket)</h2>
+              <p class="muted">Sudah diurutkan 01–19 berdasarkan tingkat kesulitan.</p>
+            </div>
+            <div class="filter-pills" id="uap-filter-pills">
+              <button class="filter-pill active" data-uap-filter="ALL" type="button">Semua (19)</button>
+              <button class="filter-pill" data-uap-filter="EASY" type="button">EASY</button>
+              <button class="filter-pill" data-uap-filter="MEDIUM" type="button">MEDIUM</button>
+            </div>
+          </div>
+          <div id="uap-grid" class="uap-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>
+      Dibuat agar mudah dikustomisasi lewat <code>data/courses.json</code> • Terhubung ke
+      <a id="footer-drive-link" href="#" target="_blank" rel="noopener noreferrer">Google Drive Terpusat</a>
+    </p>
+  </footer>
+
+  <!-- Course Detail Modal -->
+  <div id="course-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-code" id="modal-code"></span>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button id="modal-close-btn" class="icon-close" type="button" aria-label="Tutup detail">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <div class="meta-box">
+            <span class="meta-label">Jadwal UAS</span>
+            <strong id="modal-schedule">-</strong>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">Ketentuan Ujian</span>
+            <strong id="modal-exam-type">-</strong>
+          </div>
+        </div>
+
+        <p id="modal-notes" class="modal-notes"></p>
+
+        <div id="modal-actions" class="modal-actions"></div>
+
+        <div class="modal-section" id="modal-topics-section">
+          <div class="modal-section-head">
+            <h3>Checklist Kisi-Kisi &amp; Materi</h3>
+            <span class="muted" id="modal-topic-progress"></span>
+          </div>
+          <ul id="modal-topics-list" class="checklist"></ul>
+        </div>
+
+        <div class="modal-section" id="modal-files-section">
+          <div class="modal-section-head">
+            <h3>Daftar File Terkurasi</h3>
+            <span class="muted" id="modal-files-count"></span>
+          </div>
+          <div id="modal-files-list" class="file-list"></div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-head">
+            <h3>Preview Folder Google Drive</h3>
+            <div class="embed-controls">
+              <button id="modal-drive-toggle-btn" class="btn btn-outline btn-sm" type="button">
+                Muat Preview Folder
+              </button>
+              <a id="modal-drive-fallback" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+                Buka di Drive ↗
+              </a>
+            </div>
+          </div>
+          <div id="modal-drive-embed-wrap" class="embed-box hidden">
+            <div class="embed-toolbar">
+              <span>Isi Folder Google Drive</span>
+              <button id="modal-drive-view-btn" class="text-btn" type="button">Mode: List</button>
+            </div>
+            <iframe id="modal-drive-iframe" title="Preview Folder Drive" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
