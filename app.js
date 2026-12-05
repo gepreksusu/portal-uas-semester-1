@@ -12,7 +12,7 @@ let sortBy = "date";
 let viewMode = "card";
 let calYear = 2026;
 let calMonth = 11; // 0-indexed: 11 = December
-let selectedCalDate = "2026-12-06"; // Highlight upcoming UAP by default
+let selectedCalDate = "2026-12-06";
 let currentModalCourse = null;
 let modalDriveMode = "list";
 let modalFileTag = "ALL";
@@ -25,16 +25,15 @@ const MONTH_NAMES = [
 const el = {
   brandTitle: document.getElementById("brand-title"),
   brandBadge: document.getElementById("brand-badge"),
+  heroTitle: document.getElementById("hero-title"),
   heroSubtitle: document.getElementById("hero-subtitle"),
   heroAnnouncement: document.getElementById("hero-announcement"),
   topAlertBar: document.getElementById("top-alert-bar"),
   closeAlertBtn: document.getElementById("close-alert-btn"),
-  navDriveGrid: document.getElementById("nav-drive-grid"),
   navPosko: document.getElementById("nav-posko"),
   navDrive: document.getElementById("nav-drive"),
-  treeDriveHome: document.getElementById("tree-drive-home"),
   btnDropbox: document.getElementById("btn-dropbox"),
-  calPoskoLink: document.getElementById("cal-posko-link"),
+  btnRootDrive: document.getElementById("btn-root-drive"),
   uapDriveBtn: document.getElementById("uap-drive-btn"),
   poskoFooterLink: document.getElementById("posko-footer-link"),
   tataTertibLoc: document.getElementById("tata-tertib-loc"),
@@ -44,8 +43,7 @@ const el = {
   themeToggle: document.getElementById("theme-toggle"),
   themeIcon: document.getElementById("theme-icon"),
   myClassSelect: document.getElementById("my-class-select"),
-  toggleCoursesTree: document.getElementById("toggle-courses-tree"),
-  navCourseList: document.getElementById("nav-course-list"),
+  quickJumpList: document.getElementById("quick-jump-list"),
   overallProgressText: document.getElementById("overall-progress-text"),
   overallProgressFill: document.getElementById("overall-progress-fill"),
   overallProgressWrap: document.getElementById("overall-progress-wrap"),
@@ -55,7 +53,6 @@ const el = {
   calMonthTitle: document.getElementById("cal-month-title"),
   calGrid: document.getElementById("cal-grid"),
   calDayDetail: document.getElementById("cal-day-detail"),
-  filterSelect: document.getElementById("filter-select"),
   searchInput: document.getElementById("search-input"),
   sortSelect: document.getElementById("sort-select"),
   viewSelect: document.getElementById("view-select"),
@@ -138,7 +135,7 @@ function updateOverallProgress() {
     done += p.done;
   }
   const pct = total ? Math.round((done / total) * 100) : 0;
-  el.overallProgressText.textContent = `${done} / ${total} topik (${pct}%)`;
+  el.overallProgressText.textContent = `${done} / ${total} topik selesai (${pct}%)`;
   el.overallProgressFill.style.width = `${pct}%`;
   el.overallProgressWrap.setAttribute("aria-valuenow", String(pct));
 }
@@ -148,84 +145,23 @@ function getScheduleForCourseAndClass(courseId, cls) {
   return appData.schedules.find((s) => s.courseId === courseId && s.kelas === cls) || null;
 }
 
-function buildPatternSvg(pattern, color, lightColor) {
-  const bg = color;
-  const fg = lightColor || "#ffffff";
-  if (pattern === "grid") {
-    return `<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="130" fill="${bg}"/>
-      <g fill="${fg}" opacity="0.28">
-        <rect x="0" y="0" width="90" height="60"/><rect x="180" y="0" width="90" height="60"/>
-        <rect x="90" y="60" width="90" height="70"/><rect x="270" y="60" width="130" height="70"/>
-      </g>
-      <g stroke="#ffffff" stroke-opacity="0.22" stroke-width="2">
-        <line x1="90" y1="0" x2="90" y2="130"/><line x1="180" y1="0" x2="180" y2="130"/>
-        <line x1="270" y1="0" x2="270" y2="130"/><line x1="0" y1="60" x2="400" y2="60"/>
-      </g>
-    </svg>`;
-  }
-  if (pattern === "circles") {
-    return `<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="130" fill="${bg}"/>
-      <circle cx="70" cy="35" r="52" fill="${fg}" opacity="0.35"/>
-      <circle cx="170" cy="95" r="58" fill="${fg}" opacity="0.28"/>
-      <circle cx="290" cy="30" r="48" fill="${fg}" opacity="0.32"/>
-      <circle cx="365" cy="100" r="45" fill="#ffffff" opacity="0.18"/>
-    </svg>`;
-  }
-  if (pattern === "triangles") {
-    return `<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="130" fill="${bg}"/>
-      <polygon points="0,130 110,10 210,130" fill="${fg}" opacity="0.3"/>
-      <polygon points="150,130 265,0 380,130" fill="#ffffff" opacity="0.2"/>
-      <polygon points="290,130 400,25 400,130" fill="${fg}" opacity="0.35"/>
-    </svg>`;
-  }
-  if (pattern === "rings") {
-    return `<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="130" fill="${bg}"/>
-      <circle cx="95" cy="70" r="46" fill="none" stroke="${fg}" stroke-width="18" opacity="0.38"/>
-      <circle cx="220" cy="40" r="38" fill="none" stroke="#ffffff" stroke-width="14" opacity="0.25"/>
-      <circle cx="330" cy="85" r="48" fill="none" stroke="${fg}" stroke-width="16" opacity="0.34"/>
-    </svg>`;
-  }
-  if (pattern === "plaid") {
-    return `<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="130" fill="${bg}"/>
-      <g fill="${fg}" opacity="0.28">
-        <rect x="40" y="0" width="44" height="130"/><rect x="170" y="0" width="52" height="130"/>
-        <rect x="305" y="0" width="40" height="130"/>
-        <rect x="0" y="25" width="400" height="28"/><rect x="0" y="85" width="400" height="24"/>
-      </g>
-    </svg>`;
-  }
-  return `<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice">
-    <rect width="400" height="130" fill="${bg}"/>
-    <polygon points="0,0 140,0 70,70" fill="${fg}" opacity="0.3"/>
-    <polygon points="140,0 280,0 210,75" fill="#ffffff" opacity="0.18"/>
-    <polygon points="70,70 210,75 130,130" fill="${fg}" opacity="0.26"/>
-    <polygon points="280,0 400,0 400,95 250,115" fill="${fg}" opacity="0.34"/>
-  </svg>`;
-}
-
 function renderSiteMeta() {
   const { site } = appData;
-  document.title = `Dashboard — ${site.title}`;
+  document.title = `${site.title} — ${site.subtitle}`;
   el.brandTitle.textContent = site.title;
   el.brandBadge.textContent = site.brandBadge;
+  el.heroTitle.textContent = site.title;
   el.heroSubtitle.textContent = site.subtitle;
   el.heroAnnouncement.textContent = site.announcement;
-  el.navDriveGrid.href = site.rootDriveUrl;
   el.navDrive.href = site.rootDriveUrl;
-  el.treeDriveHome.href = site.rootDriveUrl;
+  el.btnRootDrive.href = site.rootDriveUrl;
   el.footerDriveLink.href = site.rootDriveUrl;
   el.btnDropbox.href = site.dropboxUrl;
   el.navPosko.href = site.poskoUjianUrl;
-  el.calPoskoLink.href = site.poskoUjianUrl;
   el.poskoFooterLink.href = site.poskoUjianUrl;
   el.tataTertibLoc.textContent = site.tataTertibLocation;
   el.fridayNote.textContent = site.fridayNote;
-  el.lastUpdatedChip.textContent = `Last Updated: ${site.lastUpdated}`;
+  el.lastUpdatedChip.textContent = `Update: ${site.lastUpdated}`;
 
   const uapCourse = appData.courses.find((c) => c.id === "uap");
   if (uapCourse) {
@@ -233,16 +169,15 @@ function renderSiteMeta() {
   }
 }
 
-function renderNavCourseTree() {
-  el.navCourseList.innerHTML = "";
+function renderQuickJumpList() {
+  el.quickJumpList.innerHTML = "";
   for (const c of appData.courses) {
-    const li = document.createElement("li");
-    const btn = createEl("button", "tree-course-btn");
+    const btn = createEl("button", "jump-btn");
     btn.type = "button";
-    btn.innerHTML = `<span>🎓</span><span>${c.name}</span>`;
+    btn.appendChild(createEl("span", "", `${c.number}. ${c.code}`));
+    btn.appendChild(createEl("span", "muted", c.examDate.slice(5)));
     btn.addEventListener("click", () => openCourseModal(c));
-    li.appendChild(btn);
-    el.navCourseList.appendChild(li);
+    el.quickJumpList.appendChild(btn);
   }
 }
 
@@ -254,8 +189,8 @@ function renderCalendar() {
   el.calNextBtn.textContent = `${MONTH_NAMES[nextIdx].slice(0, 3)} ▸`;
 
   el.calGrid.innerHTML = "";
-  const firstDay = new Date(calYear, calMonth, 1).getDay(); // 0=Sun..6=Sat
-  const offset = (firstDay + 6) % 7; // Convert to Mon=0..Sun=6
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const offset = (firstDay + 6) % 7;
   const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
 
   for (let i = 0; i < offset; i += 1) {
@@ -270,14 +205,12 @@ function renderCalendar() {
     if (iso === TODAY_ISO) cell.classList.add("cal-today");
     if (iso === selectedCalDate) cell.classList.add("cal-selected");
 
-    const numSpan = createEl("span", "cal-num", String(day));
-    cell.appendChild(numSpan);
+    cell.appendChild(createEl("span", "cal-num", String(day)));
 
     if (coursesOnDay.length > 0) {
       const dotRow = createEl("div", "cal-dot-row");
       for (const c of coursesOnDay) {
-        const dot = createEl("span", `dot ${c.id === "uap" ? "dot-uap" : "dot-uas"}`);
-        dotRow.appendChild(dot);
+        dotRow.appendChild(createEl("span", `dot ${c.id === "uap" ? "dot-uap" : "dot-uas"}`));
       }
       cell.appendChild(dotRow);
       cell.title = coursesOnDay.map((c) => c.name).join(", ");
@@ -302,9 +235,8 @@ function renderCalendarDayDetail() {
   }
 
   for (const c of courses) {
-    const head = createEl("h4", "", `${c.name}`);
-    const schedLine = createEl("div", "", `⏰ ${c.schedule}`);
-    el.calDayDetail.append(head, schedLine);
+    el.calDayDetail.appendChild(createEl("h4", "", c.name));
+    el.calDayDetail.appendChild(createEl("div", "", `⏰ ${c.schedule}`));
     if (selectedClass) {
       const slot = getScheduleForCourseAndClass(c.id, selectedClass);
       const roomLine = createEl(
@@ -312,10 +244,10 @@ function renderCalendarDayDetail() {
         "",
         slot
           ? `📍 Kelas ${selectedClass}: Ruang ${slot.ruang}`
-          : `📍 Kelas ${selectedClass}: cek posko/daftar kelas`
+          : `📍 Kelas ${selectedClass}: cek posko / daftar kelas`
       );
       roomLine.style.marginTop = "4px";
-      roomLine.style.fontWeight = "600";
+      roomLine.style.fontWeight = "700";
       el.calDayDetail.appendChild(roomLine);
     }
     const openBtn = createEl("button", "link-btn", "Buka kisi-kisi & materi →");
@@ -368,65 +300,87 @@ function renderCourses() {
 
   for (const course of list) {
     const card = createEl("article", "course-card");
+    card.style.setProperty("--course-color", course.color);
 
-    const cover = createEl("div", "course-cover");
-    cover.innerHTML = buildPatternSvg(course.pattern, course.color, course.colorLight);
-    cover.appendChild(createEl("span", "cover-pill", `${course.number}. ${course.code}`));
-    cover.appendChild(createEl("span", "cover-status", course.statusLabel));
-    cover.addEventListener("click", () => openCourseModal(course));
-    card.appendChild(cover);
-
-    const body = createEl("div", "course-body");
     const topPart = createEl("div");
+    const headRow = createEl("div", "course-head-row");
+    headRow.appendChild(createEl("span", "course-code-pill", `${course.number} • ${course.code}`));
+    const statusCls =
+      course.status === "ready"
+        ? "status-ready"
+        : course.status === "partial"
+          ? "status-partial"
+          : "status-pending";
+    headRow.appendChild(createEl("span", `status-badge ${statusCls}`, course.statusLabel));
+    topPart.appendChild(headRow);
 
     const titleBtn = createEl("button", "course-title-btn", course.name);
     titleBtn.type = "button";
     titleBtn.addEventListener("click", () => openCourseModal(course));
     topPart.appendChild(titleBtn);
 
-    topPart.appendChild(createEl("div", "course-sub", `${course.term} • ${course.schedule}`));
-    topPart.appendChild(createEl("div", "course-sub", `📝 ${course.examType}`));
+    const meta = createEl("div", "course-meta");
+    meta.appendChild(createEl("span", "", `📅 ${course.schedule}`));
+    meta.appendChild(createEl("span", "", `📝 ${course.examType}`));
+    topPart.appendChild(meta);
 
     if (selectedClass) {
       const slot = getScheduleForCourseAndClass(course.id, selectedClass);
       const chipText = slot
         ? `📍 Kelas ${selectedClass}: Ruang ${slot.ruang}`
-        : `📍 Kelas ${selectedClass}: belum ada di daftar`;
-      const chip = createEl("div", "room-chip", chipText);
-      chip.style.marginTop = "6px";
-      topPart.appendChild(chip);
+        : `📍 Kelas ${selectedClass}: cek daftar kelas`;
+      topPart.appendChild(createEl("div", "room-chip", chipText));
     }
 
-    body.appendChild(topPart);
+    if (course.topics.length > 0 && viewMode === "card") {
+      const ul = createEl("ul", "topic-preview-list");
+      for (const topic of course.topics.slice(0, 2)) {
+        ul.appendChild(createEl("li", "", topic));
+      }
+      if (course.topics.length > 2) {
+        ul.appendChild(createEl("li", "", `+ ${course.topics.length - 2} topik lainnya...`));
+      }
+      topPart.appendChild(ul);
+    }
 
+    card.appendChild(topPart);
+
+    const bottomPart = createEl("div");
     const prog = getCourseTopicProgress(course);
-    const footer = createEl("div", "course-footer");
-    footer.appendChild(
-      createEl(
-        "span",
-        "muted",
-        prog.total > 0 ? `${prog.pct}% complete (${prog.done}/${prog.total})` : "Belum ada kisi-kisi"
-      )
-    );
+    if (prog.total > 0) {
+      const mini = createEl("div", "mini-progress");
+      const mHead = createEl("div", "mini-progress-head");
+      mHead.append(createEl("span", "", "Checklist topik"), createEl("strong", "", `${prog.done}/${prog.total} selesai`));
+      const track = createEl("div", "mini-track");
+      const fill = createEl("div", "mini-fill");
+      fill.style.width = `${prog.pct}%`;
+      track.appendChild(fill);
+      mini.append(mHead, track);
+      bottomPart.appendChild(mini);
+    }
 
-    const links = createEl("div", "course-mini-links");
-    const driveA = createEl("a", "mini-link", "Drive ↗");
+    const actions = createEl("div", "card-actions");
+    const detailBtn = createEl("button", "btn btn-accent btn-sm", "Kisi-Kisi & File");
+    detailBtn.type = "button";
+    detailBtn.addEventListener("click", () => openCourseModal(course));
+    actions.appendChild(detailBtn);
+
+    const driveA = createEl("a", "btn btn-outline btn-sm", "Folder Drive ↗");
     driveA.href = course.driveUrl;
     driveA.target = "_blank";
     driveA.rel = "noopener noreferrer";
-    links.appendChild(driveA);
+    actions.appendChild(driveA);
 
     if (course.practiceLinks.length > 0) {
-      const formA = createEl("a", "mini-link", "GForm ↗");
+      const formA = createEl("a", "btn btn-outline btn-sm", "Latihan GForm ↗");
       formA.href = course.practiceLinks[0].url;
       formA.target = "_blank";
       formA.rel = "noopener noreferrer";
-      links.appendChild(formA);
+      actions.appendChild(formA);
     }
-    footer.appendChild(links);
 
-    body.appendChild(footer);
-    card.appendChild(body);
+    bottomPart.appendChild(actions);
+    card.appendChild(bottomPart);
     el.courseGrid.appendChild(card);
   }
 }
@@ -506,7 +460,7 @@ function renderScheduleTable() {
     }
   }
 
-  el.scheduleCountNote.textContent = `Menampilkan ${rows.length} dari ${appData.schedules.length} entri jadwal (catatan: baris 19–20 & 39–40 tidak tercantum di data sumber yang disalin).`;
+  el.scheduleCountNote.textContent = `Menampilkan ${rows.length} dari ${appData.schedules.length} entri jadwal (baris 19–20 & 39–40 belum ada di data yang disalin).`;
 }
 
 function renderModalTopics(course) {
@@ -596,14 +550,14 @@ function openCourseModal(course) {
   }
 
   el.modalActions.innerHTML = "";
-  const driveBtn = createEl("a", "btn-moodle-blue", "Buka Folder Drive ↗");
+  const driveBtn = createEl("a", "btn btn-accent btn-sm", "Buka Folder Drive ↗");
   driveBtn.href = course.driveUrl;
   driveBtn.target = "_blank";
   driveBtn.rel = "noopener noreferrer";
   el.modalActions.appendChild(driveBtn);
 
   for (const link of course.practiceLinks) {
-    const formBtn = createEl("a", "btn-moodle-outline", `${link.label} ↗`);
+    const formBtn = createEl("a", "btn btn-outline btn-sm", `${link.label} ↗`);
     formBtn.href = link.url;
     formBtn.target = "_blank";
     formBtn.rel = "noopener noreferrer";
@@ -657,21 +611,11 @@ function setupEvents() {
     el.topAlertBar.classList.add("hidden");
   });
 
-  el.toggleCoursesTree.addEventListener("click", () => {
-    const expanded = el.toggleCoursesTree.getAttribute("aria-expanded") === "true";
-    el.toggleCoursesTree.setAttribute("aria-expanded", String(!expanded));
-    el.navCourseList.classList.toggle("hidden", expanded);
-    el.toggleCoursesTree.querySelector(".caret").textContent = expanded ? "▸" : "▾";
-  });
-
   el.myClassSelect.addEventListener("change", (e) => {
     syncClassSelection(e.target.value);
   });
 
-  el.schedClassFilter.addEventListener("change", () => {
-    renderScheduleTable();
-  });
-
+  el.schedClassFilter.addEventListener("change", renderScheduleTable);
   el.schedCourseFilter.addEventListener("change", renderScheduleTable);
   el.schedDateFilter.addEventListener("change", renderScheduleTable);
   el.schedRoomSearch.addEventListener("input", renderScheduleTable);
@@ -694,9 +638,14 @@ function setupEvents() {
     renderCalendar();
   });
 
-  el.filterSelect.addEventListener("change", (e) => {
-    activeFilter = e.target.value;
-    renderCourses();
+  document.querySelectorAll("[data-filter]").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      activeFilter = pill.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach((p) => {
+        p.classList.toggle("active", p === pill);
+      });
+      renderCourses();
+    });
   });
 
   el.searchInput.addEventListener("input", (e) => {
@@ -717,8 +666,10 @@ function setupEvents() {
   el.resetFiltersBtn.addEventListener("click", () => {
     activeFilter = "all";
     searchQuery = "";
-    el.filterSelect.value = "all";
     el.searchInput.value = "";
+    document.querySelectorAll("[data-filter]").forEach((p) => {
+      p.classList.toggle("active", p.dataset.filter === "all");
+    });
     renderCourses();
   });
 
@@ -783,7 +734,7 @@ async function init() {
     appData = await res.json();
 
     renderSiteMeta();
-    renderNavCourseTree();
+    renderQuickJumpList();
     populateScheduleDropdowns();
 
     if (selectedClass) {

@@ -3,68 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard — Portal UAS FILKOM Ganjil 2026/2027</title>
-  <meta name="description" content="Portal terpusat materi kuliah, kisi-kisi UAS, kalender ujian, ruang kelas, dan bank soal UAP FILKOM Ganjil 2026/2027." />
+  <title>Portal Kisi-Kisi UAS Geprek Susu — Ganjil 2026/2027</title>
+  <meta name="description" content="Portal belajar bersama Geprek Susu untuk kisi-kisi UAS, materi kuliah, kalender ujian, ruang kelas, dan bank soal UAP." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Top Navy Header (BRONE-inspired) -->
-  <header class="navbar">
-    <div class="navbar-inner">
-      <div class="navbar-left">
-        <a href="#top" class="brand-wrap">
-          <span class="brand-mark" aria-hidden="true">🎓</span>
-          <span class="brand-text">
-            <strong id="brand-title">Portal UAS FILKOM</strong>
-            <small id="brand-badge">BRONE-STYLE HUB</small>
-          </span>
-        </a>
-        <a id="nav-drive-grid" class="icon-grid-btn" href="#" target="_blank" rel="noopener noreferrer" title="Buka Google Drive Utama">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
-            <rect x="1" y="1" width="4" height="4" rx="0.8"></rect>
-            <rect x="7" y="1" width="4" height="4" rx="0.8"></rect>
-            <rect x="13" y="1" width="4" height="4" rx="0.8"></rect>
-            <rect x="1" y="7" width="4" height="4" rx="0.8"></rect>
-            <rect x="7" y="7" width="4" height="4" rx="0.8"></rect>
-            <rect x="13" y="7" width="4" height="4" rx="0.8"></rect>
-            <rect x="1" y="13" width="4" height="4" rx="0.8"></rect>
-            <rect x="7" y="13" width="4" height="4" rx="0.8"></rect>
-            <rect x="13" y="13" width="4" height="4" rx="0.8"></rect>
-          </svg>
-        </a>
-      </div>
+  <!-- Frosted Glass Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-wrap">
+        <span class="brand-logo" aria-hidden="true">GS</span>
+        <span class="brand-text">
+          <strong id="brand-title">Portal Kisi-Kisi UAS Geprek Susu</strong>
+          <small id="brand-badge">STUDY HUB • TIDAK RESMI</small>
+        </span>
+      </a>
 
-      <nav class="navbar-right" aria-label="Menu utama">
-        <a id="nav-posko" class="nav-link" href="#" target="_blank" rel="noopener noreferrer">Posko Ujian ↗</a>
-        <a id="nav-drive" class="nav-link" href="#" target="_blank" rel="noopener noreferrer">Drive Utama ↗</a>
-        <a href="#jadwal-section" class="nav-link">Jadwal UAS</a>
-        <a href="#courses-section" class="nav-link active-nav">Dashboard</a>
-        <button id="theme-toggle" class="nav-icon-btn" type="button" title="Ganti tema terang/gelap" aria-label="Ganti tema">
+      <nav class="topbar-nav" aria-label="Navigasi utama">
+        <a href="#courses-section" class="nav-pill active-nav">Matkul &amp; Kisi-Kisi</a>
+        <a href="#uap-info-section" class="nav-pill">Info UAP</a>
+        <a href="#jadwal-section" class="nav-pill">Jadwal &amp; Ruang</a>
+        <a id="nav-drive" class="nav-pill" href="#" target="_blank" rel="noopener noreferrer">Drive Utama ↗</a>
+        <a id="nav-posko" class="nav-pill" href="#" target="_blank" rel="noopener noreferrer">Posko Ujian ↗</a>
+        <button id="theme-toggle" class="theme-btn" type="button" title="Ganti tema terang/gelap" aria-label="Ganti tema">
           <span id="theme-icon">🌙</span>
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- Page Header Banner with Geometric Facets -->
-  <section id="top" class="page-banner">
-    <svg class="banner-svg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-      <polygon fill="currentColor" opacity="0.04" points="0,120 220,25 480,120"></polygon>
-      <polygon fill="currentColor" opacity="0.03" points="220,25 560,0 760,95 480,120"></polygon>
-      <polygon fill="currentColor" opacity="0.045" points="560,0 920,15 1120,120 760,95"></polygon>
-      <polygon fill="currentColor" opacity="0.03" points="920,15 1280,0 1440,85 1120,120"></polygon>
-    </svg>
-    <div class="banner-inner">
-      <div>
-        <h1>Dashboard</h1>
-        <p class="breadcrumb" id="hero-subtitle">Ganjil 2026/2027 • S1 Teknik Informatika</p>
+  <main id="top" class="container page-wrap">
+    <!-- Original Cozy Hero Card -->
+    <section class="hero-card">
+      <div class="hero-left">
+        <span class="eyebrow">PORTAL BELAJAR KOMUNITAS • BUKAN SITUS RESMI KAMPUS</span>
+        <h1 id="hero-title">Portal Kisi-Kisi UAS Geprek Susu</h1>
+        <p class="hero-sub" id="hero-subtitle">S1 Teknik Informatika • Semester Ganjil 2026/2027</p>
+        <div id="top-alert-bar" class="info-banner" role="status">
+          <span id="hero-announcement"></span>
+          <button id="close-alert-btn" class="alert-close" type="button" aria-label="Tutup info">×</button>
+        </div>
       </div>
-      <div class="banner-actions">
-        <label class="class-picker" for="my-class-select">
-          <span>Kelas Saya:</span>
+
+      <div class="hero-right">
+        <label class="class-selector" for="my-class-select">
+          <span>Kelas Saya</span>
           <select id="my-class-select" aria-label="Pilih kelas untuk menyorot jadwal dan ruang">
             <option value="">Semua Kelas</option>
             <option value="A">Kelas A</option>
@@ -78,199 +64,161 @@
             <option value="I">Kelas I</option>
           </select>
         </label>
-        <a id="btn-dropbox" class="btn-moodle-orange" href="#" target="_blank" rel="noopener noreferrer">
-          + Setor Materi (Dropbox)
-        </a>
+
+        <div class="hero-cta-row">
+          <a id="btn-dropbox" class="btn btn-accent" href="#" target="_blank" rel="noopener noreferrer">
+            + Setor Materi (Dropbox)
+          </a>
+          <a id="btn-root-drive" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+            📁 Folder Drive Utama ↗
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Moodle-style 3-column Dashboard Layout -->
-  <main class="dashboard-shell">
-    <!-- Column 1: Navigation Block -->
-    <aside class="dash-col-nav">
-      <section class="moodle-block">
-        <div class="block-header">
-          <span class="block-icon block-icon-blue" aria-hidden="true">🧭</span>
-          <h2>Navigation</h2>
-        </div>
-        <div class="block-body">
-          <ul class="nav-tree">
-            <li>
-              <a href="#courses-section" class="tree-link active-tree">
-                <span class="tree-glyph">🏠</span> Dashboard
-              </a>
-            </li>
-            <li>
-              <a id="tree-drive-home" href="#" target="_blank" rel="noopener noreferrer" class="tree-link">
-                <span class="tree-glyph">📁</span> Site home (Drive)
-              </a>
-            </li>
-            <li>
-              <a href="#jadwal-section" class="tree-link">
-                <span class="tree-glyph">🗓️</span> Jadwal &amp; Ruang UAS
-              </a>
-            </li>
-            <li>
-              <a href="#uap-info-section" class="tree-link">
-                <span class="tree-glyph">💻</span> Info UAP PEMDAS
-              </a>
-            </li>
-            <li class="tree-group">
-              <button id="toggle-courses-tree" class="tree-toggle" type="button" aria-expanded="true">
-                <span class="caret">▾</span>
-                <span class="tree-glyph">📚</span>
-                <span>My courses</span>
-              </button>
-              <ul id="nav-course-list" class="tree-sublist"></ul>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="moodle-block">
-        <div class="block-header">
-          <span class="block-icon block-icon-green" aria-hidden="true">✅</span>
-          <h2>Progres Belajar</h2>
-        </div>
-        <div class="block-body">
-          <div class="progress-summary">
-            <span id="overall-progress-text">0 / 0 topik (0%)</span>
-            <button id="reset-progress-btn" class="link-btn" type="button">Reset</button>
+    <!-- 2-Column Workspace Layout -->
+    <div class="workspace-grid">
+      <!-- Left Sticky Rail: Calendar + Progress + Quick Jump -->
+      <aside class="rail-col">
+        <section class="surface-card">
+          <div class="card-head">
+            <h2>📅 Kalender Ujian</h2>
+            <span class="chip-soft">Des 2026</span>
           </div>
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-wrap">
-            <div class="progress-fill" id="overall-progress-fill" style="width: 0%"></div>
-          </div>
-          <p class="small-note">Checklist topik kisi-kisi tersimpan otomatis di browser kamu.</p>
-        </div>
-      </section>
-    </aside>
-
-    <!-- Column 2: Calendar Block -->
-    <section class="dash-col-cal">
-      <section class="moodle-block">
-        <div class="block-header">
-          <span class="block-icon block-icon-green" aria-hidden="true">📅</span>
-          <h2>Calendar</h2>
-        </div>
-        <div class="block-body">
           <div class="cal-nav">
             <button id="cal-prev-btn" class="cal-arrow" type="button" aria-label="Bulan sebelumnya">◂ Nov</button>
             <strong id="cal-month-title">December 2026</strong>
             <button id="cal-next-btn" class="cal-arrow" type="button" aria-label="Bulan berikutnya">Jan ▸</button>
           </div>
           <div class="cal-weekdays">
-            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
           </div>
           <div id="cal-grid" class="cal-grid"></div>
 
           <div class="cal-legend">
-            <span><i class="dot dot-today"></i> Hari ini (5 Des)</span>
+            <span><i class="dot dot-today"></i> Hari ini</span>
             <span><i class="dot dot-uas"></i> UAS</span>
             <span><i class="dot dot-uap"></i> UAP</span>
           </div>
 
           <div id="cal-day-detail" class="cal-day-detail"></div>
+        </section>
 
-          <div class="cal-footer-links">
-            <a href="#jadwal-section">Full schedule</a>
-            <span>•</span>
-            <a id="cal-posko-link" href="#" target="_blank" rel="noopener noreferrer">Posko Ujian FILKOM ↗</a>
+        <section class="surface-card">
+          <div class="card-head">
+            <h2>✅ Progres Kisi-Kisi</h2>
+            <button id="reset-progress-btn" class="link-btn" type="button">Reset</button>
           </div>
-        </div>
-      </section>
-    </section>
+          <div class="progress-text-row">
+            <span id="overall-progress-text">0 / 0 topik selesai</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-wrap">
+            <div class="progress-fill" id="overall-progress-fill" style="width: 0%"></div>
+          </div>
+          <p class="small-note">Progres checklist tersimpan lokal di browser kamu.</p>
+        </section>
 
-    <!-- Column 3: Main Content (Alert + Course Overview + Schedule) -->
-    <div class="dash-col-main">
-      <!-- Warm Moodle-style Alert Bar -->
-      <div id="top-alert-bar" class="moodle-alert" role="status">
-        <div class="moodle-alert-text" id="hero-announcement"></div>
-        <button id="close-alert-btn" class="alert-close" type="button" aria-label="Tutup pemberitahuan">×</button>
-      </div>
+        <section class="surface-card">
+          <div class="card-head">
+            <h2>⚡ Lompat ke Matkul</h2>
+          </div>
+          <div id="quick-jump-list" class="quick-jump-list"></div>
+        </section>
+      </aside>
 
-      <!-- Course Overview Block -->
-      <section id="courses-section" class="moodle-block">
-        <div class="block-header">
-          <h2>Course overview</h2>
-        </div>
-        <div class="block-body">
-          <div class="overview-controls">
-            <select id="filter-select" class="moodle-select" aria-label="Filter mata kuliah">
-              <option value="all">All</option>
-              <option value="ready">Kisi-Kisi Siap</option>
-              <option value="gform">Ada Latihan GForm</option>
-              <option value="pending">Menunggu Info</option>
-            </select>
+      <!-- Main Column -->
+      <div class="main-col">
+        <!-- Courses & Kisi-Kisi -->
+        <section id="courses-section" class="surface-card">
+          <div class="section-top">
+            <div>
+              <h2>📚 Materi &amp; Kisi-Kisi Mata Kuliah</h2>
+              <p class="muted">Klik kartu matkul untuk membuka checklist kisi-kisi, file materi, dan preview folder Drive.</p>
+            </div>
+            <div class="view-controls">
+              <select id="sort-select" class="select-clean" aria-label="Urutkan mata kuliah">
+                <option value="date">Urut: Tanggal Ujian</option>
+                <option value="name">Urut: Nama Matkul</option>
+              </select>
+              <select id="view-select" class="select-clean" aria-label="Mode tampilan">
+                <option value="card">Tampilan Kartu</option>
+                <option value="list">Tampilan Daftar</option>
+              </select>
+            </div>
+          </div>
 
-            <input
-              id="search-input"
-              class="moodle-search"
-              type="search"
-              placeholder="Search matkul atau topik (mis. Bayes, Integral)..."
-              autocomplete="off"
-            />
-
-            <select id="sort-select" class="moodle-select" aria-label="Urutkan mata kuliah">
-              <option value="date">Sort by exam date</option>
-              <option value="name">Sort by course name</option>
-            </select>
-
-            <select id="view-select" class="moodle-select" aria-label="Tampilan kartu atau daftar">
-              <option value="card">Card</option>
-              <option value="list">List</option>
-            </select>
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <span class="search-glyph" aria-hidden="true">🔍</span>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Cari matkul, ruang, atau topik kisi-kisi (mis. Bayes, Integral)..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="filter-pills" role="group" aria-label="Filter status">
+              <button class="filter-pill active" data-filter="all" type="button">Semua</button>
+              <button class="filter-pill" data-filter="ready" type="button">Kisi-Kisi Siap</button>
+              <button class="filter-pill" data-filter="gform" type="button">Ada GForm</button>
+              <button class="filter-pill" data-filter="pending" type="button">Menunggu Info</button>
+            </div>
           </div>
 
           <div id="course-grid" class="course-grid"></div>
           <div id="empty-state" class="empty-box hidden">
-            <p>Tidak ada mata kuliah atau topik yang cocok dengan filter saat ini.</p>
-            <button id="reset-filters-btn" class="btn-moodle-blue" type="button">Tampilkan Semua</button>
+            <p>Tidak ada mata kuliah atau topik yang cocok dengan pencarianmu.</p>
+            <button id="reset-filters-btn" class="btn btn-outline btn-sm" type="button">Tampilkan Semua</button>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- UAP PEMDAS Highlight Block -->
-      <section id="uap-info-section" class="moodle-block">
-        <div class="block-header">
-          <span class="block-icon block-icon-pink" aria-hidden="true">💻</span>
-          <h2>Informasi UAP Pemrograman Dasar (TIF)</h2>
-        </div>
-        <div class="block-body">
-          <div class="uap-info-banner">
-            <div class="uap-meta-grid">
-              <div><span class="meta-k">Hari &amp; Tanggal</span><strong>Minggu, 6 Desember 2026</strong></div>
-              <div><span class="meta-k">Open Gate</span><strong>10:10 – 10:25 WIB</strong></div>
-              <div><span class="meta-k">Pelaksanaan UAP</span><strong>10:30 – 12:30 WIB</strong></div>
-              <div><span class="meta-k">Materi</span><strong>Static Method s.d. Encapsulation / Information Hiding</strong></div>
+        <!-- UAP PEMDAS Highlight -->
+        <section id="uap-info-section" class="surface-card uap-highlight-card">
+          <div class="section-top">
+            <div>
+              <h2>💻 Informasi UAP Pemrograman Dasar (TIF)</h2>
+              <p class="muted">Jadwal praktikum, cakupan materi, aturan perangkat, dan pembagian ruang kelas.</p>
             </div>
-            <p class="uap-note">
-              <strong>Catatan Wajib:</strong> Peserta <strong>wajib membawa laptop</strong> dan memastikan <strong>Safe Exam Browser (SEB)</strong> tidak bermasalah.
-            </p>
-            <div class="uap-rooms-strip" id="uap-rooms-strip"></div>
-            <div class="uap-quick-bar">
-              <button id="open-uap-modal-btn" class="btn-moodle-blue" type="button">Buka 19 Paket Soal UAP (01–19)</button>
-              <a id="uap-drive-btn" class="btn-moodle-outline" href="#" target="_blank" rel="noopener noreferrer">Folder UAP di Drive ↗</a>
-            </div>
+            <button id="open-uap-modal-btn" class="btn btn-accent btn-sm" type="button">
+              Buka 19 Paket Soal (01–19)
+            </button>
           </div>
-        </div>
-      </section>
 
-      <!-- Schedule & Rooms Block (On-site, no Google Sheets!) -->
-      <section id="jadwal-section" class="moodle-block">
-        <div class="block-header schedule-head-row">
-          <div>
-            <h2>Jadwal UAS &amp; UAP FILKOM — Ganjil 2026/2027</h2>
-            <p class="friday-note" id="friday-note">Khusus pelaksanaan di hari JUMAT, Ujian Sesi ke-2 dimulai Pukul 09:30</p>
+          <div class="uap-meta-grid">
+            <div class="uap-stat"><span class="meta-k">Hari &amp; Tanggal</span><strong>Minggu, 6 Desember 2026</strong></div>
+            <div class="uap-stat"><span class="meta-k">Open Gate</span><strong>10:10 – 10:25 WIB</strong></div>
+            <div class="uap-stat"><span class="meta-k">Pelaksanaan UAP</span><strong>10:30 – 12:30 WIB</strong></div>
+            <div class="uap-stat"><span class="meta-k">Materi</span><strong>Static Method s.d. Encapsulation / Information Hiding</strong></div>
           </div>
-          <span class="meta-updated" id="last-updated-chip">Last Updated: -</span>
-        </div>
-        <div class="block-body">
+
+          <div class="uap-warning">
+            <strong>Catatan Wajib:</strong> Peserta <strong>wajib membawa laptop</strong> dan memastikan <strong>Safe Exam Browser (SEB)</strong> tidak bermasalah.
+          </div>
+
+          <div class="uap-rooms-strip" id="uap-rooms-strip"></div>
+
+          <div class="uap-actions">
+            <a id="uap-drive-btn" class="btn btn-outline btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+              📁 Buka Folder Soal UAP di Drive ↗
+            </a>
+          </div>
+        </section>
+
+        <!-- Schedule & Rooms Table -->
+        <section id="jadwal-section" class="surface-card">
+          <div class="section-top">
+            <div>
+              <h2>🗓️ Jadwal UAS &amp; UAP — S1 Teknik Informatika</h2>
+              <p class="friday-note" id="friday-note">Khusus pelaksanaan di hari JUMAT, Ujian Sesi ke-2 dimulai Pukul 09:30</p>
+            </div>
+            <span class="chip-soft" id="last-updated-chip">Update: -</span>
+          </div>
+
           <div class="schedule-filters">
-            <select id="sched-course-filter" class="moodle-select-light" aria-label="Filter Mata Kuliah">
+            <select id="sched-course-filter" class="select-clean" aria-label="Filter Mata Kuliah">
               <option value="ALL">Semua Mata Kuliah</option>
             </select>
-            <select id="sched-class-filter" class="moodle-select-light" aria-label="Filter Kelas">
+            <select id="sched-class-filter" class="select-clean" aria-label="Filter Kelas">
               <option value="ALL">Semua Kelas</option>
               <option value="A">Kelas A</option>
               <option value="B">Kelas B</option>
@@ -282,12 +230,12 @@
               <option value="H">Kelas H</option>
               <option value="I">Kelas I</option>
             </select>
-            <select id="sched-date-filter" class="moodle-select-light" aria-label="Filter Tanggal">
+            <select id="sched-date-filter" class="select-clean" aria-label="Filter Tanggal">
               <option value="ALL">Semua Tanggal</option>
             </select>
             <input
               id="sched-room-search"
-              class="moodle-search"
+              class="input-clean"
               type="search"
               placeholder="Cari ruang (mis. F2.8, RV 1.1)..."
               autocomplete="off"
@@ -314,20 +262,22 @@
           <div class="schedule-footer-info">
             <div>
               <strong>Posko Ujian:</strong>
-              <a id="posko-footer-link" href="#" target="_blank" rel="noopener noreferrer">Tata Tertib Peserta UAS FILKOM UB ↗</a>
+              <a id="posko-footer-link" href="#" target="_blank" rel="noopener noreferrer">Info &amp; Tata Tertib UAS FILKOM UB ↗</a>
             </div>
             <div>
               <strong>Tata Tertib UAS:</strong> <span id="tata-tertib-loc">DEPAN RUANG BACA FILKOM UB</span>
             </div>
           </div>
           <p class="small-note" id="schedule-count-note"></p>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   </main>
 
-  <footer class="footer">
-    Portal UAS FILKOM • Terhubung ke <a id="footer-drive-link" href="#" target="_blank" rel="noopener noreferrer">Google Drive Terpusat</a> • Konten &amp; jadwal dapat disesuaikan lewat <code>data/courses.json</code>
+  <footer class="footer container">
+    <strong>Portal Kisi-Kisi UAS Geprek Susu</strong> • Bukan situs resmi kampus •
+    Terhubung ke <a id="footer-drive-link" href="#" target="_blank" rel="noopener noreferrer">Google Drive Terpusat</a> •
+    Edit konten di <code>data/courses.json</code>
   </footer>
 
   <!-- Course Detail Modal -->
@@ -381,8 +331,8 @@
           <div class="modal-section-head">
             <h3>Preview Folder Google Drive</h3>
             <div class="embed-controls">
-              <button id="modal-drive-toggle-btn" class="btn-moodle-outline" type="button">Muat Preview Folder</button>
-              <a id="modal-drive-fallback" class="btn-moodle-blue" href="#" target="_blank" rel="noopener noreferrer">Buka di Drive ↗</a>
+              <button id="modal-drive-toggle-btn" class="btn btn-outline btn-sm" type="button">Muat Preview Folder</button>
+              <a id="modal-drive-fallback" class="btn btn-accent btn-sm" href="#" target="_blank" rel="noopener noreferrer">Buka di Drive ↗</a>
             </div>
           </div>
           <div id="modal-drive-embed-wrap" class="embed-box hidden">
