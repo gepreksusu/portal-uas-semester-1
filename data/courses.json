@@ -293,6 +293,8 @@
     { "no": 37, "date": "2026-12-09", "dateLabel": "Dec 9, 2026", "time": "07:30-09:30", "prodi": "S1 Teknik Informatika", "courseId": "aok", "courseName": "Arsitektur dan Organisasi Komputer", "kelas": "D", "jmlMhs": 36, "ruang": "F2.9" },
 
     { "no": 38, "date": "2026-12-11", "dateLabel": "Dec 11, 2026", "time": "13:00-15:00", "prodi": "S1 Teknik Informatika", "courseId": "kalkulus", "courseName": "Kalkulus", "kelas": "C", "jmlMhs": 37, "ruang": "RV 1.3" },
+    { "no": 39, "date": "2026-12-11", "dateLabel": "Dec 11, 2026", "time": "13:00-15:00", "prodi": "S1 Teknik Informatika", "courseId": "kalkulus", "courseName": "Kalkulus", "kelas": "B", "jmlMhs": 37, "ruang": "RV 1.1" },
+    { "no": 40, "date": "2026-12-11", "dateLabel": "Dec 11, 2026", "time": "13:00-15:00", "prodi": "S1 Teknik Informatika", "courseId": "kalkulus", "courseName": "Kalkulus", "kelas": "A", "jmlMhs": 39, "ruang": "G1.1" },
     { "no": 41, "date": "2026-12-11", "dateLabel": "Dec 11, 2026", "time": "13:00-15:00", "prodi": "S1 Teknik Informatika", "courseId": "kalkulus", "courseName": "Kalkulus", "kelas": "F", "jmlMhs": 31, "ruang": "F4.4" },
     { "no": 42, "date": "2026-12-11", "dateLabel": "Dec 11, 2026", "time": "13:00-15:00", "prodi": "S1 Teknik Informatika", "courseId": "kalkulus", "courseName": "Kalkulus", "kelas": "E", "jmlMhs": 36, "ruang": "F4.3" },
     { "no": 43, "date": "2026-12-11", "dateLabel": "Dec 11, 2026", "time": "13:00-15:00", "prodi": "S1 Teknik Informatika", "courseId": "kalkulus", "courseName": "Kalkulus", "kelas": "D", "jmlMhs": 36, "ruang": "F4.2" },

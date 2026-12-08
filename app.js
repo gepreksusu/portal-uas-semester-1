@@ -970,7 +970,7 @@ function renderScheduleTable() {
     }
   }
 
-  el.scheduleCountNote.textContent = `Menampilkan ${rows.length} dari ${appData.schedules.length} entri jadwal (baris 19–20 & 39–40 belum ada di data yang disalin).`;
+  el.scheduleCountNote.textContent = `Menampilkan ${rows.length} dari ${appData.schedules.length} entri jadwal (baris 19–20 belum ada di data yang disalin).`;
 }
 
 function renderModalTopics(course) {
