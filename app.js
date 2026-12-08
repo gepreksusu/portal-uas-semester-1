@@ -42,7 +42,9 @@ const el = {
   brandTitle: document.getElementById("brand-title"),
   brandBadge: document.getElementById("brand-badge"),
   heroTitle: document.getElementById("hero-title"),
-  heroSubtitle: document.getElementById("hero-subtitle"),
+  statCourses: document.getElementById("stat-courses"),
+  statAnnouncements: document.getElementById("stat-announcements"),
+  statProgress: document.getElementById("stat-progress"),
   navDrive: document.getElementById("nav-drive"),
   btnDropbox: document.getElementById("btn-dropbox"),
   btnRootDrive: document.getElementById("btn-root-drive"),
@@ -272,6 +274,9 @@ function updateOverallProgress() {
   el.overallProgressText.textContent = `${done} / ${total} topik selesai (${pct}%)`;
   el.overallProgressFill.style.width = `${pct}%`;
   el.overallProgressWrap.setAttribute("aria-valuenow", String(pct));
+  if (el.statProgress) {
+    el.statProgress.textContent = `${done}/${total} Topik Selesai`;
+  }
 }
 
 function getScheduleForCourseAndClass(courseId, cls) {
@@ -285,7 +290,9 @@ function renderSiteMeta() {
   el.brandTitle.textContent = site.title;
   el.brandBadge.textContent = site.brandBadge || "Komunitas";
   el.heroTitle.textContent = site.title;
-  el.heroSubtitle.textContent = site.subtitle;
+  if (el.statCourses) {
+    el.statCourses.textContent = `${appData.courses.length} Matkul & Praktikum`;
+  }
   el.navDrive.href = site.rootDriveUrl;
   el.btnRootDrive.href = site.rootDriveUrl;
   el.footerDriveLink.href = site.rootDriveUrl;
@@ -501,7 +508,8 @@ function getMergedAnnouncements() {
 
 function createAnnouncementCardNode(item, options = {}) {
   const { isPreview = false } = options;
-  const card = createEl("article", `ann-card${item.category === "urgent" ? " ann-urgent" : ""}`);
+  const catKey = CATEGORY_META[item.category] ? item.category : "info";
+  const card = createEl("article", `ann-card ann-cat-border-${catKey}`);
 
   const topRow = createEl("div", "ann-top-row");
   const badges = createEl("div", "ann-badges");
@@ -568,6 +576,9 @@ function renderAnnouncements() {
   const list = getMergedAnnouncements();
   const totalAll = localAnnouncements.length + githubAnnouncements.length + staticAnnouncements.length;
   el.announcementCount.textContent = String(totalAll);
+  if (el.statAnnouncements) {
+    el.statAnnouncements.textContent = `${totalAll} Pengumuman`;
+  }
 
   const ghPart =
     githubFetchState === "ok"
@@ -689,6 +700,7 @@ function renderCalendar() {
     cell.appendChild(createEl("span", "cal-num", String(day)));
 
     if (coursesOnDay.length > 0) {
+      cell.classList.add("cal-has-exam");
       const dotRow = createEl("div", "cal-dot-row");
       for (const c of coursesOnDay) {
         dotRow.appendChild(createEl("span", `dot ${c.id === "uap" ? "dot-uap" : "dot-uas"}`));
@@ -791,13 +803,21 @@ function renderCourses() {
     codePill.append(createEl("span", "course-dot"), createEl("span", "", `${course.number} · ${course.code}`));
     headRow.appendChild(codePill);
 
+    const badgesWrap = createEl("div", "course-head-badges");
+    const countdown = formatCountdownBadge(course.examDate);
+    if (countdown) {
+      const cdCls = countdown === "Selesai" ? "countdown-chip countdown-chip-done" : "countdown-chip";
+      badgesWrap.appendChild(createEl("span", cdCls, countdown));
+    }
+
     const statusCls =
       course.status === "ready"
         ? "status-ready"
         : course.status === "partial"
           ? "status-partial"
           : "status-pending";
-    headRow.appendChild(createEl("span", `status-badge ${statusCls}`, course.statusLabel));
+    badgesWrap.appendChild(createEl("span", `status-badge ${statusCls}`, course.statusLabel));
+    headRow.appendChild(badgesWrap);
     topPart.appendChild(headRow);
 
     const titleBtn = createEl("button", "course-title-btn", course.name);
@@ -806,8 +826,7 @@ function renderCourses() {
     topPart.appendChild(titleBtn);
 
     const meta = createEl("div", "course-meta");
-    const countdown = formatCountdownBadge(course.examDate);
-    meta.appendChild(createEl("span", "", `${course.schedule}${countdown ? ` (${countdown})` : ""}`));
+    meta.appendChild(createEl("span", "", course.schedule));
     meta.appendChild(createEl("span", "", course.examType));
     topPart.appendChild(meta);
 

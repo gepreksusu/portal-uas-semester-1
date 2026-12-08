@@ -59,10 +59,19 @@
     <!-- Sleek Hero Section -->
     <section class="hero-band">
       <div class="hero-copy">
+        <svg class="hero-deco" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+          <circle cx="190" cy="30" r="55" stroke="currentColor" stroke-width="1.2" opacity="0.16"/>
+          <circle cx="190" cy="30" r="95" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.14"/>
+          <circle cx="190" cy="30" r="135" stroke="currentColor" stroke-width="1" opacity="0.1"/>
+        </svg>
         <span class="eyebrow">Ganjil 2026/2027 · S1 Teknik Informatika</span>
         <h1 id="hero-title">Portal Kisi-Kisi UAS Geprek Susu</h1>
         <p class="hero-sub">Portal belajar bersama komunitas · Bukan situs resmi kampus</p>
-        <p class="hero-desc" id="hero-subtitle">S1 Teknik Informatika • Semester Ganjil 2026/2027</p>
+        <div class="hero-stats" aria-label="Ringkasan portal">
+          <span class="stat-pill" id="stat-courses">7 Matkul &amp; Praktikum</span>
+          <span class="stat-pill" id="stat-announcements">0 Pengumuman</span>
+          <span class="stat-pill" id="stat-progress">0/0 Topik Selesai</span>
+        </div>
         <div class="hero-actions">
           <button id="open-announce-modal-hero" class="btn btn-primary" type="button">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -187,7 +196,10 @@
         <section id="courses-section" class="courses-section">
           <div class="section-top">
             <div>
-              <h2>Materi &amp; Kisi-Kisi Mata Kuliah</h2>
+              <div class="head-title">
+                <svg class="icon-md accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <h2>Materi &amp; Kisi-Kisi Mata Kuliah</h2>
+              </div>
               <p class="muted">Klik kartu matkul untuk membuka checklist kisi-kisi, file terkurasi, dan folder Drive.</p>
             </div>
             <div class="view-controls">
@@ -232,6 +244,7 @@
           <div class="section-top">
             <div>
               <div class="head-title">
+                <svg class="icon-md accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                 <h2>Informasi UAP Pemrograman Dasar (TIF)</h2>
                 <span id="uap-status-badge" class="status-badge status-partial">Jadwal UAP</span>
               </div>
@@ -267,7 +280,10 @@
         <section id="jadwal-section" class="surface-card">
           <div class="section-top">
             <div>
-              <h2>Jadwal UAS &amp; UAP — S1 Teknik Informatika</h2>
+              <div class="head-title">
+                <svg class="icon-md accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <h2>Jadwal UAS &amp; UAP — S1 Teknik Informatika</h2>
+              </div>
               <p class="friday-note" id="friday-note">Khusus pelaksanaan di hari JUMAT, Ujian Sesi ke-2 dimulai Pukul 09:30</p>
             </div>
             <span class="chip-soft" id="last-updated-chip">Update: -</span>
@@ -334,6 +350,7 @@
   </main>
 
   <footer class="footer container">
+    <span class="footer-badge" aria-hidden="true">GS</span>
     <strong>Portal Kisi-Kisi UAS Geprek Susu</strong> · Bukan situs resmi kampus ·
     Terhubung ke <a id="footer-drive-link" href="#" target="_blank" rel="noopener noreferrer">Google Drive Terpusat</a> ·
     Kelola data di <code>data/courses.json</code> &amp; <code>data/announcements.json</code>
