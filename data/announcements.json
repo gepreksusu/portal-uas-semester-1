@@ -1,6 +1,17 @@
 {
   "announcements": [
     {
+      "id": "ann-ujian-aok",
+      "title": "Titik Kumpul Ujian Arsitektur dan Organisasi Komputer",
+      "category": "jadwal",
+      "pinned": true,
+      "author": "Admin Geprek Susu",
+      "createdAt": "2026-12-08T22:02:00+07:00",
+      "body": "Halo gaes warga Geprek Susu! 👋\nJangan lupa ya, besok kita bakal perang sama soal Arsitektur dan Organisasi Komputer (S1 Teknik Informatika). Biar gak salah gedung dan gak telat, catat baik-baik infonya di bawah ini 👇\n\n📅 Hari/Tanggal: Rabu, 9 Desember 2026\n⏰ Jam Ujian: 07.30 – 09.30 WIB\n\n🤝 Titik Kumpul: Junction Gedung F\n🕖 Jam Kumpul: 07.00 WIB (usahakan on time ya, jangan ngaret!)\n👕 Dresscode: Biru muda (dresscode dekan cup)\n\n📍 Pembagian Ruangan:\n• Kelas A : F3.3\n• Kelas B : G1.6\n• Kelas C : F3.12\n• Kelas D : F2.9\n• Kelas E : F3.4\n• Kelas F : RV 1.1\n• Kelas G : F3.11\n\nCek lagi ruangan kelas masing-masing, dan siapin alat tulis, KTM, sama mental baja. Jangan begadang scroll fesnuk sampai kesiangan 😴🚫\n\nSampai ketemu besok jam 7 di Junction Gedung F, semangat dan semoga lancar jaya ujiannya! 🔥🚀",
+      "linkLabel": "Cek Tata Tertib & Posko Ujian",
+      "linkUrl": "https://filkom.ub.ac.id/2026/11/16/uas-tata-tertib-peserta-ujian-akhir-semester-uas-filkom-ub-semester-ganjil-2026-2027/"
+    },
+    {
       "id": "ann-jumat-sesi2",
       "title": "Jadwal Hari Jumat Sesi ke-2 Dimulai Pukul 09:30 WIB",
       "category": "jadwal",
