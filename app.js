@@ -59,6 +59,8 @@ const el = {
   themeToggle: document.getElementById("theme-toggle"),
   themeIconMoon: document.getElementById("theme-icon-moon"),
   themeIconSun: document.getElementById("theme-icon-sun"),
+  topbarNav: document.getElementById("topbar-nav"),
+  mobileMenuBtn: document.getElementById("mobile-menu-btn"),
   myClassSelect: document.getElementById("my-class-select"),
   quickJumpList: document.getElementById("quick-jump-list"),
   overallProgressText: document.getElementById("overall-progress-text"),
@@ -1117,6 +1119,13 @@ function setupEvents() {
     const current = document.documentElement.getAttribute("data-theme");
     applyTheme(current === "dark" ? "light" : "dark");
   });
+
+  if (el.mobileMenuBtn && el.topbarNav) {
+    el.mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = el.topbarNav.classList.toggle("open");
+      el.mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
 
   el.myClassSelect.addEventListener("change", (e) => {
     syncClassSelection(e.target.value);

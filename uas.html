@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Kisi-Kisi UAS Geprek Susu — Ganjil 2026/2027</title>
+  <meta name="description" content="Portal belajar bersama Geprek Susu untuk pengumuman, kisi-kisi UAS, materi kuliah, kalender ujian, ruang kelas, dan bank soal UAP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Frosted Glass Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand-wrap">
+        <span class="brand-logo" aria-hidden="true">GS</span>
+        <span class="brand-text">
+          <strong id="brand-title">Geprek Susu</strong>
+          <small id="brand-badge">Komunitas</small>
+        </span>
+      </a>
+
+      <nav class="topbar-nav" id="topbar-nav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-pill">Beranda</a>
+        <a href="uas.html" class="nav-pill nav-pill-active" aria-current="page">Portal UAS</a>
+        <a href="#announcements-section" class="nav-pill">Pengumuman</a>
+        <a href="#jadwal-section" class="nav-pill">Jadwal &amp; Ruang</a>
+        <a id="nav-drive" class="nav-pill" href="#" target="_blank" rel="noopener noreferrer">
+          Drive
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+
+        <label class="topbar-class-wrap" for="my-class-select">
+          <span class="sr-only">Pilih Kelas Saya</span>
+          <select id="my-class-select" class="topbar-select" aria-label="Pilih kelas untuk menyorot jadwal dan ruang">
+            <option value="">Semua Kelas</option>
+            <option value="A">Kelas A</option>
+            <option value="B">Kelas B</option>
+            <option value="C">Kelas C</option>
+            <option value="D">Kelas D</option>
+            <option value="E">Kelas E</option>
+            <option value="F">Kelas F</option>
+            <option value="G">Kelas G</option>
+            <option value="H">Kelas H</option>
+            <option value="I">Kelas I</option>
+          </select>
+        </label>
+
+        <button id="theme-toggle" class="icon-btn" type="button" title="Ganti tema terang/gelap" aria-label="Ganti tema">
+          <svg id="theme-icon-moon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="theme-icon-sun" class="icon-sm hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+      </nav>
+
+      <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container page-wrap">
+    <!-- Sleek Hero Section -->
+    <section class="hero-band">
+      <div class="hero-copy">
+        <svg class="hero-deco" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+          <circle cx="190" cy="30" r="55" stroke="currentColor" stroke-width="1.2" opacity="0.16"/>
+          <circle cx="190" cy="30" r="95" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.14"/>
+          <circle cx="190" cy="30" r="135" stroke="currentColor" stroke-width="1" opacity="0.1"/>
+        </svg>
+        <span class="eyebrow"><a href="index.html">Beranda</a> / Portal UAS · Ganjil 2026/2027 · S1 Teknik Informatika</span>
+        <h1 id="hero-title">Portal Kisi-Kisi UAS Geprek Susu</h1>
+        <p class="hero-sub">Portal belajar bersama komunitas · Bukan situs resmi kampus</p>
+        <div class="hero-stats" aria-label="Ringkasan portal">
+          <span class="stat-pill" id="stat-courses">7 Matkul &amp; Praktikum</span>
+          <span class="stat-pill" id="stat-announcements">0 Pengumuman</span>
+          <span class="stat-pill" id="stat-progress">0/0 Topik Selesai</span>
+        </div>
+        <div class="hero-actions">
+          <button id="open-announce-modal-hero" class="btn btn-primary" type="button">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Tambah Pengumuman
+          </button>
+          <a id="btn-dropbox" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Setor Materi (Dropbox)
+          </a>
+          <a id="btn-root-drive" class="btn btn-ghost" href="#" target="_blank" rel="noopener noreferrer">
+            Drive Utama
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Next Exam Spotlight Card -->
+      <aside id="next-exam-card" class="spotlight-card" aria-live="polite"></aside>
+    </section>
+
+    <!-- 2-Column Workspace Layout -->
+    <div class="workspace-grid">
+      <!-- Left Sticky Rail -->
+      <aside class="rail-col">
+        <!-- Calendar -->
+        <section class="surface-card">
+          <div class="card-head">
+            <div class="head-title">
+              <svg class="icon-sm accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <h2>Kalender Ujian</h2>
+            </div>
+            <span class="chip-soft">Des 2026</span>
+          </div>
+          <div class="cal-nav">
+            <button id="cal-prev-btn" class="cal-arrow" type="button" aria-label="Bulan sebelumnya">◂ Nov</button>
+            <strong id="cal-month-title">December 2026</strong>
+            <button id="cal-next-btn" class="cal-arrow" type="button" aria-label="Bulan berikutnya">Jan ▸</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+          </div>
+          <div id="cal-grid" class="cal-grid"></div>
+
+          <div class="cal-legend">
+            <span><i class="dot dot-today"></i> Hari ini</span>
+            <span><i class="dot dot-uas"></i> UAS</span>
+            <span><i class="dot dot-uap"></i> UAP</span>
+          </div>
+
+          <div id="cal-day-detail" class="cal-day-detail"></div>
+        </section>
+
+        <!-- Study Progress -->
+        <section class="surface-card">
+          <div class="card-head">
+            <div class="head-title">
+              <svg class="icon-sm accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <h2>Progres Belajar</h2>
+            </div>
+            <button id="reset-progress-btn" class="link-btn" type="button">Reset</button>
+          </div>
+          <div class="progress-text-row">
+            <span id="overall-progress-text">0 / 0 topik selesai</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-wrap">
+            <div class="progress-fill" id="overall-progress-fill" style="width: 0%"></div>
+          </div>
+          <p class="small-note">Checklist topik tersimpan lokal di browser kamu.</p>
+        </section>
+
+        <!-- Quick Jump -->
+        <section class="surface-card">
+          <div class="card-head">
+            <div class="head-title">
+              <svg class="icon-sm accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <h2>Lompat ke Matkul</h2>
+            </div>
+          </div>
+          <div id="quick-jump-list" class="quick-jump-list"></div>
+        </section>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="main-col">
+        <!-- Papan Pengumuman -->
+        <section id="announcements-section" class="surface-card announcements-board">
+          <div class="section-top">
+            <div>
+              <div class="head-title">
+                <svg class="icon-md accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <h2>Pengumuman</h2>
+                <span id="announcement-count" class="count-pill">0</span>
+              </div>
+              <p class="muted" id="announcement-source-status">Memuat papan pengumuman...</p>
+            </div>
+            <div class="announce-head-actions">
+              <button id="refresh-announcements-btn" class="btn btn-ghost btn-sm" type="button" title="Muat ulang pengumuman">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Refresh
+              </button>
+              <button id="open-announce-modal-btn" class="btn btn-primary btn-sm" type="button">
+                + Tambah Pengumuman
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-pills ann-filters" role="group" aria-label="Filter kategori pengumuman">
+            <button class="filter-pill active" data-ann-filter="all" type="button">Semua</button>
+            <button class="filter-pill" data-ann-filter="urgent" type="button">Penting</button>
+            <button class="filter-pill" data-ann-filter="jadwal" type="button">Jadwal</button>
+            <button class="filter-pill" data-ann-filter="materi" type="button">Materi</button>
+            <button class="filter-pill" data-ann-filter="info" type="button">Info</button>
+          </div>
+
+          <div id="announcements-list" class="announcements-list"></div>
+          <div id="announcements-empty" class="empty-box hidden">
+            <p>Belum ada pengumuman untuk kategori ini.</p>
+          </div>
+        </section>
+
+        <!-- Materi & Kisi-Kisi Mata Kuliah (Sits directly on clean page bg) -->
+        <section id="courses-section" class="courses-section">
+          <div class="section-top">
+            <div>
+              <div class="head-title">
+                <svg class="icon-md accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <h2>Materi &amp; Kisi-Kisi Mata Kuliah</h2>
+              </div>
+              <p class="muted">Klik kartu matkul untuk membuka checklist kisi-kisi, file terkurasi, dan folder Drive.</p>
+            </div>
+            <div class="view-controls">
+              <select id="sort-select" class="select-clean" aria-label="Urutkan mata kuliah">
+                <option value="date">Urut: Tanggal Ujian</option>
+                <option value="name">Urut: Nama Matkul</option>
+              </select>
+              <select id="view-select" class="select-clean" aria-label="Mode tampilan">
+                <option value="card">Tampilan Kartu</option>
+                <option value="list">Tampilan Daftar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <svg class="search-glyph icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Cari matkul, ruang, atau topik kisi-kisi (mis. Bayes, Integral)..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="filter-pills" role="group" aria-label="Filter status">
+              <button class="filter-pill active" data-filter="all" type="button">Semua</button>
+              <button class="filter-pill" data-filter="ready" type="button">Siap</button>
+              <button class="filter-pill" data-filter="gform" type="button">Ada GForm</button>
+              <button class="filter-pill" data-filter="pending" type="button">Menunggu</button>
+            </div>
+          </div>
+
+          <div id="course-grid" class="course-grid"></div>
+          <div id="empty-state" class="empty-box hidden">
+            <p>Tidak ada mata kuliah atau topik yang cocok dengan pencarianmu.</p>
+            <button id="reset-filters-btn" class="btn btn-secondary btn-sm" type="button">Tampilkan Semua</button>
+          </div>
+        </section>
+
+        <!-- Informasi UAP Pemrograman Dasar -->
+        <section id="uap-info-section" class="surface-card uap-highlight-card">
+          <div class="section-top">
+            <div>
+              <div class="head-title">
+                <svg class="icon-md accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <h2>Informasi UAP Pemrograman Dasar (TIF)</h2>
+                <span id="uap-status-badge" class="status-badge status-partial">Jadwal UAP</span>
+              </div>
+              <p class="muted">Jadwal praktikum, cakupan materi, aturan perangkat, dan pembagian ruang kelas.</p>
+            </div>
+            <button id="open-uap-modal-btn" class="btn btn-primary btn-sm" type="button">
+              Buka 19 Paket Soal (01–19)
+            </button>
+          </div>
+
+          <div class="uap-meta-grid">
+            <div class="uap-stat"><span class="meta-k">Hari &amp; Tanggal</span><strong>Minggu, 6 Desember 2026</strong></div>
+            <div class="uap-stat"><span class="meta-k">Open Gate</span><strong>10:10 – 10:25 WIB</strong></div>
+            <div class="uap-stat"><span class="meta-k">Pelaksanaan UAP</span><strong>10:30 – 12:30 WIB</strong></div>
+            <div class="uap-stat"><span class="meta-k">Materi</span><strong>Static Method s.d. Encapsulation / Information Hiding</strong></div>
+          </div>
+
+          <div class="uap-warning">
+            <strong>Catatan Wajib:</strong> Peserta <strong>wajib membawa laptop</strong> dan memastikan <strong>Safe Exam Browser (SEB)</strong> tidak bermasalah.
+          </div>
+
+          <div class="uap-rooms-strip" id="uap-rooms-strip"></div>
+
+          <div class="uap-actions">
+            <a id="uap-drive-btn" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+              Buka Folder Soal UAP di Drive
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <!-- Jadwal UAS & UAP -->
+        <section id="jadwal-section" class="surface-card">
+          <div class="section-top">
+            <div>
+              <div class="head-title">
+                <svg class="icon-md accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <h2>Jadwal UAS &amp; UAP — S1 Teknik Informatika</h2>
+              </div>
+              <p class="friday-note" id="friday-note">Khusus pelaksanaan di hari JUMAT, Ujian Sesi ke-2 dimulai Pukul 09:30</p>
+            </div>
+            <span class="chip-soft" id="last-updated-chip">Update: -</span>
+          </div>
+
+          <div class="schedule-filters">
+            <select id="sched-course-filter" class="select-clean" aria-label="Filter Mata Kuliah">
+              <option value="ALL">Semua Mata Kuliah</option>
+            </select>
+            <select id="sched-class-filter" class="select-clean" aria-label="Filter Kelas">
+              <option value="ALL">Semua Kelas</option>
+              <option value="A">Kelas A</option>
+              <option value="B">Kelas B</option>
+              <option value="C">Kelas C</option>
+              <option value="D">Kelas D</option>
+              <option value="E">Kelas E</option>
+              <option value="F">Kelas F</option>
+              <option value="G">Kelas G</option>
+              <option value="H">Kelas H</option>
+              <option value="I">Kelas I</option>
+            </select>
+            <select id="sched-date-filter" class="select-clean" aria-label="Filter Tanggal">
+              <option value="ALL">Semua Tanggal</option>
+            </select>
+            <input
+              id="sched-room-search"
+              class="input-clean"
+              type="search"
+              placeholder="Cari ruang (mis. F2.8, RV 1.1)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Hari &amp; Tanggal</th>
+                  <th>Waktu</th>
+                  <th>Mata Kuliah</th>
+                  <th>Kelas</th>
+                  <th>Jml Mhs</th>
+                  <th>Ruang</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="schedule-footer-info">
+            <div>
+              <strong>Posko Ujian:</strong>
+              <a id="posko-footer-link" href="#" target="_blank" rel="noopener noreferrer">Info &amp; Tata Tertib UAS FILKOM UB ↗</a>
+            </div>
+            <div>
+              <strong>Tata Tertib UAS:</strong> <span id="tata-tertib-loc">DEPAN RUANG BACA FILKOM UB</span>
+            </div>
+          </div>
+          <p class="small-note" id="schedule-count-note"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer container">
+    <span class="footer-badge" aria-hidden="true">GS</span>
+    <strong>Portal Kisi-Kisi UAS Geprek Susu</strong> · Bukan situs resmi kampus ·
+    Terhubung ke <a id="footer-drive-link" href="#" target="_blank" rel="noopener noreferrer">Google Drive Terpusat</a> ·
+    Kelola data di <code>data/courses.json</code> &amp; <code>data/announcements.json</code>
+  </footer>
+
+  <!-- Course Detail Modal -->
+  <div id="course-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-code" id="modal-code"></span>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button id="modal-close-btn" class="icon-close" type="button" aria-label="Tutup detail">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <div class="meta-box">
+            <span class="meta-label">Jadwal Ujian</span>
+            <strong id="modal-schedule">-</strong>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">Sifat / Ketentuan</span>
+            <strong id="modal-exam-type">-</strong>
+          </div>
+        </div>
+
+        <div id="modal-class-room-box" class="modal-room-callout hidden"></div>
+        <p id="modal-notes" class="modal-notes"></p>
+        <div id="modal-actions" class="modal-actions"></div>
+
+        <div class="modal-section" id="modal-topics-section">
+          <div class="modal-section-head">
+            <h3>Checklist Kisi-Kisi &amp; Materi</h3>
+            <span class="muted" id="modal-topic-progress"></span>
+          </div>
+          <ul id="modal-topics-list" class="checklist"></ul>
+        </div>
+
+        <div class="modal-section" id="modal-files-section">
+          <div class="modal-section-head">
+            <h3>Daftar File Terkurasi</h3>
+            <div id="modal-file-filter-wrap" class="file-filter-pills hidden">
+              <button class="pill-mini active" data-modal-tag="ALL" type="button">Semua</button>
+              <button class="pill-mini" data-modal-tag="EASY" type="button">EASY</button>
+              <button class="pill-mini" data-modal-tag="MEDIUM" type="button">MEDIUM</button>
+            </div>
+          </div>
+          <div id="modal-files-list" class="file-list"></div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-head">
+            <h3>Preview Folder Google Drive</h3>
+            <div class="embed-controls">
+              <button id="modal-drive-toggle-btn" class="btn btn-secondary btn-sm" type="button">Muat Preview Folder</button>
+              <a id="modal-drive-fallback" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Buka di Drive ↗</a>
+            </div>
+          </div>
+          <div id="modal-drive-embed-wrap" class="embed-box hidden">
+            <div class="embed-toolbar">
+              <span>Isi Folder Google Drive</span>
+              <button id="modal-drive-view-btn" class="link-btn" type="button">Mode: List</button>
+            </div>
+            <iframe id="modal-drive-iframe" title="Preview Folder Drive" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Announcement Modal -->
+  <div id="announce-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="announce-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-code">PAPAN PENGUMUMAN</span>
+          <h2 id="announce-modal-title">Buat Pengumuman Baru</h2>
+        </div>
+        <button id="announce-modal-close" class="icon-close" type="button" aria-label="Tutup form pengumuman">✕</button>
+      </div>
+
+      <form id="ann-form" class="modal-body" novalidate>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="ann-title">Judul Pengumuman *</label>
+            <input id="ann-title" class="input-field" type="text" placeholder="Contoh: Perubahan Ruang UAS Kelas D" required maxlength="140" />
+          </div>
+          <div class="form-field">
+            <label for="ann-category">Kategori</label>
+            <select id="ann-category" class="input-field">
+              <option value="info">Info Umum</option>
+              <option value="urgent">Penting / Urgent</option>
+              <option value="jadwal">Jadwal &amp; Ruang</option>
+              <option value="materi">Materi Baru</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="ann-author">Nama Pengirim</label>
+            <input id="ann-author" class="input-field" type="text" placeholder="Contoh: Komting / Admin Geprek Susu" maxlength="60" />
+          </div>
+          <div class="form-field form-check-wrap">
+            <label class="checkbox-inline" for="ann-pinned">
+              <input id="ann-pinned" type="checkbox" />
+              <span>Sematkan di paling atas (Pin)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="ann-body">Isi Pengumuman *</label>
+          <textarea id="ann-body" class="input-field" rows="3" placeholder="Tulis detail info untuk teman-teman..." required></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="ann-link-label">Label Link (Opsional)</label>
+            <input id="ann-link-label" class="input-field" type="text" placeholder="Contoh: Cek PDF Kisi-Kisi" maxlength="60" />
+          </div>
+          <div class="form-field">
+            <label for="ann-link-url">URL Link (Opsional)</label>
+            <input id="ann-link-url" class="input-field" type="url" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="preview-wrap">
+          <span class="meta-label">Preview Tampilan:</span>
+          <div id="ann-preview" class="ann-preview-box"></div>
+        </div>
+
+        <p id="ann-form-error" class="form-error hidden"></p>
+
+        <div class="announce-submit-box">
+          <p class="small-note publish-hint">
+            <strong>Live untuk semua orang:</strong> klik tombol utama untuk membuat GitHub Issue berlabel <code>pengumuman</code>. Setelah di-submit di GitHub, pengumuman otomatis tampil di portal ini bagi semua pengunjung.
+          </p>
+          <div class="announce-btn-row">
+            <button id="ann-publish-github-btn" class="btn btn-primary" type="button">
+              Publikasikan ke Semua via GitHub Issue ↗
+            </button>
+            <button id="ann-save-local-btn" class="btn btn-secondary" type="button">
+              Simpan Lokal (Browser Ini)
+            </button>
+            <button id="ann-copy-json-btn" class="btn btn-ghost" type="button">
+              Salin JSON
+            </button>
+          </div>
+          <div class="announce-json-link">
+            <a id="ann-edit-json-link" href="#" target="_blank" rel="noopener noreferrer">
+              Atau edit langsung <code>data/announcements.json</code> di GitHub ↗
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
